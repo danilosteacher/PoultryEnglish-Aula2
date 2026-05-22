@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula 2 — Pinteiro e Aquecimento | Poultry English</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-deep: #0d2b1f;
+  --green-mid: #1a4a30;
+  --green-main: #1D9E75;
+  --green-light: #E1F5EE;
+  --green-pale: #f0faf5;
+  --gold: #c9a84c;
+  --text-primary: #0d1f17;
+  --text-secondary: #3d5a4a;
+  --text-muted: #7a9e8a;
+  --border: #d4e8dd;
+  --bg: #f7fbf8;
+  --white: #ffffff;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text-primary); min-height: 100vh; font-size: 15px; line-height: 1.6; }
+
+.site-header { background: var(--green-deep); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 56px; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; color: var(--white); letter-spacing: 0.02em; }
+.logo span { color: var(--green-main); }
+.header-meta { font-size: 12px; color: rgba(255,255,255,0.4); font-weight: 300; }
+
+.progress-strip { background: var(--border); height: 3px; position: sticky; top: 56px; z-index: 99; }
+.progress-fill { height: 3px; background: linear-gradient(90deg, var(--green-main), var(--gold)); width: 0%; transition: width 0.6s ease; }
+
+.lesson-hero { background: var(--green-deep); padding: 3rem 2rem 2.5rem; position: relative; overflow: hidden; }
+.lesson-hero::before { content: ''; position: absolute; top: -60px; right: -60px; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(29,158,117,0.15) 0%, transparent 70%); pointer-events: none; }
+.lesson-hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--green-main), transparent); }
+.hero-inner { max-width: 720px; margin: 0 auto; position: relative; }
+.lesson-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.badge { font-size: 11px; font-weight: 500; padding: 4px 12px; border-radius: 99px; letter-spacing: 0.04em; text-transform: uppercase; }
+.badge-week { background: rgba(29,158,117,0.2); color: var(--green-main); border: 1px solid rgba(29,158,117,0.3); }
+.badge-time { background: rgba(201,168,76,0.15); color: var(--gold); border: 1px solid rgba(201,168,76,0.2); }
+.badge-method { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.1); }
+.lesson-number { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; color: var(--green-main); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
+.lesson-title { font-family: 'Syne', sans-serif; font-size: clamp(22px, 4vw, 32px); font-weight: 800; color: var(--white); line-height: 1.2; margin-bottom: 10px; }
+.lesson-title em { color: var(--green-main); font-style: normal; }
+.lesson-sub { font-size: 14px; color: rgba(255,255,255,0.5); font-weight: 300; max-width: 480px; line-height: 1.6; }
+
+.main { max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.section { margin-bottom: 2.5rem; }
+.section-label { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; color: var(--green-main); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.divider { height: 1px; background: var(--border); margin: 2rem 0; }
+
+.focus-block { background: var(--white); border: 1px solid var(--border); border-left: 4px solid var(--green-main); border-radius: 0 var(--radius) var(--radius) 0; padding: 1.25rem 1.5rem; }
+.focus-label { font-size: 11px; font-weight: 500; color: var(--green-main); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+.focus-text { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+.focus-quote { margin-top: 1rem; padding: 0.875rem 1rem; background: var(--green-pale); border-radius: var(--radius-sm); font-size: 13px; color: var(--text-primary); font-style: italic; border-left: 3px solid var(--green-main); }
+
+.objectives { display: flex; flex-direction: column; gap: 10px; }
+.obj-item { display: flex; align-items: flex-start; gap: 12px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; }
+.obj-check { width: 22px; height: 22px; border-radius: 50%; background: var(--green-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+.obj-check svg { width: 12px; height: 12px; stroke: var(--green-main); stroke-width: 2.5; fill: none; }
+.obj-text { font-size: 14px; color: var(--text-primary); line-height: 1.5; }
+
+.video-blocks { display: flex; flex-direction: column; gap: 10px; }
+.video-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.25rem; display: flex; align-items: center; gap: 14px; }
+.video-play { width: 44px; height: 44px; border-radius: 50%; background: var(--green-main); display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; transition: transform 0.2s, background 0.2s; }
+.video-play:hover { transform: scale(1.08); background: var(--green-mid); }
+.video-play svg { width: 16px; height: 16px; fill: white; margin-left: 2px; }
+.video-info { flex: 1; }
+.video-title { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 3px; }
+.video-desc { font-size: 12px; color: var(--text-muted); }
+.video-dur { font-size: 12px; font-weight: 500; color: var(--text-muted); background: var(--bg); padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); white-space: nowrap; }
+
+.voice-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+.voice-label { font-size: 12px; color: var(--text-muted); }
+.vbtn { padding: 4px 12px; border-radius: 99px; border: 1px solid var(--border); background: transparent; font-size: 12px; color: var(--text-secondary); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+.vbtn:hover { background: var(--green-light); border-color: var(--green-main); }
+.vbtn.active { background: var(--green-light); color: var(--green-main); border-color: var(--green-main); font-weight: 500; }
+.voices-loading { font-size: 12px; color: var(--text-muted); font-style: italic; }
+
+.fc-nav-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.fc-counter { font-size: 13px; color: var(--text-muted); }
+.fc-arrows { display: flex; gap: 6px; }
+.fc-arrow { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--white); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.15s; }
+.fc-arrow:hover { background: var(--green-light); border-color: var(--green-main); }
+.fc-arrow svg { width: 14px; height: 14px; stroke: var(--text-secondary); stroke-width: 2; fill: none; }
+
+.fc-dots { display: flex; gap: 5px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
+.fc-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); cursor: pointer; transition: all 0.2s; }
+.fc-dot.active { background: var(--green-main); transform: scale(1.3); }
+.fc-dot.done { background: var(--green-main); opacity: 0.4; }
+
+.flashcard { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); min-height: 240px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem 1.5rem; gap: 10px; position: relative; transition: border-color 0.2s, box-shadow 0.2s; user-select: none; }
+.flashcard:hover { border-color: var(--green-main); box-shadow: 0 0 0 3px rgba(29,158,117,0.08); }
+.fc-side-label { position: absolute; top: 1rem; right: 1rem; font-size: 10px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.fc-front { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+.fc-front.hidden { display: none; }
+.fc-back { display: none; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.fc-back.visible { display: flex; }
+.fc-step-label { font-size: 11px; font-weight: 500; color: var(--green-main); text-transform: uppercase; letter-spacing: 0.06em; }
+.fc-word { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
+.fc-ipa { font-size: 13px; color: var(--text-muted); font-style: italic; }
+.audio-btns { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+.abtn { display: flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 99px; border: 1px solid var(--border); background: transparent; font-size: 12px; color: var(--text-secondary); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+.abtn:hover { background: var(--green-light); border-color: var(--green-main); color: var(--green-main); }
+.abtn.playing { background: var(--green-light); border-color: var(--green-main); color: var(--green-main); }
+.abtn svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2; fill: none; flex-shrink: 0; }
+.spd-btn { padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); background: transparent; font-size: 11px; color: var(--text-muted); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+.spd-btn.active { background: var(--green-light); border-color: var(--green-main); color: var(--green-main); }
+.fc-hint { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+.fc-translation { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 600; color: var(--green-main); }
+.fc-example { font-size: 13px; color: var(--text-secondary); line-height: 1.6; border-left: 3px solid var(--green-main); padding-left: 12px; text-align: left; width: 100%; }
+.fc-example-pt { font-size: 12px; color: var(--text-muted); padding-left: 15px; text-align: left; width: 100%; font-style: italic; }
+.fc-why { font-size: 12px; background: var(--green-light); color: #085041; padding: 6px 14px; border-radius: 99px; margin-top: 4px; }
+
+/* QUIZ */
+.quiz-q-block { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+.quiz-situation { font-size: 12px; font-weight: 500; color: var(--green-main); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+.quiz-context { font-size: 13px; color: var(--text-secondary); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.875rem 1rem; margin-bottom: 1rem; line-height: 1.6; font-style: italic; }
+.quiz-q { font-size: 15px; font-weight: 500; color: var(--text-primary); margin-bottom: 1rem; line-height: 1.5; }
+.quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+.quiz-opt { padding: 0.875rem 1.1rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--white); font-size: 14px; color: var(--text-primary); cursor: pointer; text-align: left; line-height: 1.5; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+.quiz-opt:hover:not(:disabled) { background: var(--green-pale); border-color: var(--green-main); }
+.quiz-opt.correct { background: var(--green-light); border-color: var(--green-main); color: #085041; font-weight: 500; }
+.quiz-opt.wrong { background: #fef2f2; border-color: #fca5a5; color: #7f1d1d; }
+.quiz-opt:disabled { cursor: default; }
+.quiz-feedback { margin-top: 12px; padding: 1rem 1.1rem; border-radius: var(--radius-sm); font-size: 13px; line-height: 1.6; display: none; }
+.quiz-feedback.ok { background: var(--green-light); color: #085041; display: block; border: 1px solid #9FE1CB; }
+.quiz-feedback.no { background: #fef2f2; color: #7f1d1d; display: block; border: 1px solid #fca5a5; }
+.quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; }
+.quiz-prog { font-size: 12px; color: var(--text-muted); }
+.btn-next { padding: 8px 20px; border-radius: 99px; border: 1px solid var(--border); background: var(--white); font-size: 13px; color: var(--text-primary); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; display: none; }
+.btn-next:hover { background: var(--green-light); border-color: var(--green-main); color: var(--green-main); }
+.score-block { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; display: none; }
+.score-block.show { display: block; }
+.score-num { font-family: 'Syne', sans-serif; font-size: 48px; font-weight: 800; color: var(--green-main); line-height: 1; margin-bottom: 8px; }
+.score-msg { font-size: 14px; color: var(--text-secondary); margin-bottom: 1.25rem; }
+.btn-retry { padding: 8px 20px; border-radius: 99px; border: 1px solid var(--border); background: transparent; font-size: 13px; color: var(--text-secondary); cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.btn-retry:hover { background: var(--green-light); }
+
+/* FILL IN THE BLANK */
+.fitb-block { display: flex; flex-direction: column; gap: 14px; }
+.fitb-item { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
+.fitb-sentence { font-size: 14px; color: var(--text-primary); line-height: 1.8; margin-bottom: 10px; }
+.fitb-input-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.fitb-input { padding: 7px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg); font-size: 14px; color: var(--text-primary); font-family: 'DM Sans', sans-serif; outline: none; transition: border-color 0.15s; min-width: 160px; }
+.fitb-input:focus { border-color: var(--green-main); background: var(--white); }
+.fitb-input.correct { border-color: var(--green-main); background: var(--green-light); color: #085041; }
+.fitb-input.wrong { border-color: #fca5a5; background: #fef2f2; color: #7f1d1d; }
+.fitb-input:disabled { cursor: default; }
+.fitb-btn { padding: 7px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: transparent; font-size: 13px; color: var(--text-secondary); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s; white-space: nowrap; }
+.fitb-btn:hover { background: var(--green-light); border-color: var(--green-main); color: var(--green-main); }
+.fitb-feedback { font-size: 12px; margin-top: 8px; line-height: 1.5; display: none; padding: 8px 12px; border-radius: var(--radius-sm); }
+.fitb-feedback.ok { background: var(--green-light); color: #085041; display: block; }
+.fitb-feedback.no { background: #fef2f2; color: #7f1d1d; display: block; }
+.fitb-score { font-size: 13px; color: var(--text-muted); margin-top: 1rem; text-align: right; }
+
+/* MATCH THE TERM */
+.match-block { display: flex; flex-direction: column; gap: 12px; }
+.match-intro { font-size: 13px; color: var(--text-muted); margin-bottom: 0.5rem; }
+.match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.match-col { display: flex; flex-direction: column; gap: 8px; }
+.match-col-label { font-size: 11px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+.match-item { padding: 10px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--white); font-size: 13px; color: var(--text-primary); cursor: pointer; transition: all 0.15s; line-height: 1.4; min-height: 52px; display: flex; align-items: center; }
+.match-item:hover { border-color: var(--green-main); background: var(--green-pale); }
+.match-item.selected { border-color: var(--green-main); background: var(--green-light); color: #085041; font-weight: 500; }
+.match-item.matched { border-color: var(--green-main); background: var(--green-light); color: #085041; cursor: default; opacity: 0.7; }
+.match-item.wrong-match { border-color: #fca5a5; background: #fef2f2; color: #7f1d1d; }
+.match-item:disabled { cursor: default; }
+.match-result { font-size: 13px; color: var(--text-muted); text-align: center; margin-top: 8px; display: none; }
+.match-result.show { display: block; }
+.match-reset { display: block; margin: 10px auto 0; padding: 7px 20px; border-radius: 99px; border: 1px solid var(--border); background: transparent; font-size: 13px; color: var(--text-secondary); cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.match-reset:hover { background: var(--green-light); }
+
+/* APPLY */
+.apply-block { background: var(--green-deep); border-radius: var(--radius); padding: 1.5rem; position: relative; overflow: hidden; }
+.apply-block::before { content: ''; position: absolute; top: -40px; right: -40px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(29,158,117,0.2) 0%, transparent 70%); pointer-events: none; }
+.apply-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.apply-icon { width: 32px; height: 32px; border-radius: 50%; background: rgba(29,158,117,0.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.apply-icon svg { width: 16px; height: 16px; stroke: var(--green-main); stroke-width: 2; fill: none; }
+.apply-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--white); }
+.apply-sub { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 1.25rem; line-height: 1.6; }
+.apply-steps { display: flex; flex-direction: column; gap: 10px; }
+.apply-step { display: flex; gap: 12px; align-items: flex-start; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-sm); padding: 0.875rem 1rem; }
+.step-num { width: 24px; height: 24px; border-radius: 50%; background: var(--green-main); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: white; flex-shrink: 0; margin-top: 1px; }
+.step-text { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.6; }
+.step-text em { color: var(--green-main); font-style: normal; font-weight: 500; }
+
+/* SOURCES */
+.sources-block { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+.sources-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+.sources-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 1.25rem; line-height: 1.5; }
+.source-list { display: flex; flex-direction: column; gap: 10px; }
+.source-item { display: flex; gap: 12px; align-items: flex-start; padding: 0.875rem 1rem; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.source-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green-main); flex-shrink: 0; margin-top: 6px; }
+.source-content { flex: 1; }
+.source-name { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 2px; }
+.source-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 5px; }
+.source-link { font-size: 12px; color: var(--green-main); text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
+.source-link:hover { text-decoration: underline; }
+.source-link svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2; fill: none; }
+
+/* NEXT */
+.next-cta { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.next-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; font-weight: 500; }
+.next-title { font-size: 15px; font-weight: 500; color: var(--text-primary); }
+.next-btn { display: flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 99px; border: none; background: var(--green-main); color: white; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; font-family: 'DM Sans', sans-serif; transition: all 0.15s; }
+.next-btn:hover { background: var(--green-mid); }
+.next-btn svg { width: 14px; height: 14px; stroke: white; stroke-width: 2; fill: none; }
+
+@media (max-width: 600px) {
+  .lesson-hero { padding: 2rem 1.25rem 2rem; }
+  .main { padding: 1.5rem 1rem 3rem; }
+  .next-cta { flex-direction: column; align-items: flex-start; }
+  .next-btn { width: 100%; justify-content: center; }
+  .match-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">POULTRY <span>ENGLISH</span></div>
+  <div class="header-meta">Semana 1 · Aula 2 de 30</div>
+</header>
+
+<div class="progress-strip">
+  <div class="progress-fill" id="prog-fill"></div>
+</div>
+
+<div class="lesson-hero">
+  <div class="hero-inner">
+    <div class="lesson-badges">
+      <span class="badge badge-week">Semana 1</span>
+      <span class="badge badge-time">⏱ 20 minutos</span>
+      <span class="badge badge-method">Método FLOCK</span>
+    </div>
+    <div class="lesson-number">Aula 02</div>
+    <h1 class="lesson-title">Pinteiro e aquecimento —<br><em>brooding, heat source, chick behavior</em></h1>
+    <p class="lesson-sub">Os termos que aparecem em manuais de manejo e visitas técnicas internacionais — para você descrever o pinteiro em inglês com precisão.</p>
+  </div>
+</div>
+
+<main class="main">
+
+  <!-- F — FOCUS -->
+  <section class="section">
+    <div class="section-label">F — Focus</div>
+    <div class="focus-block">
+      <div class="focus-label">Por que você precisa dessa aula</div>
+      <p class="focus-text">A fase de aquecimento é onde o lote se define — qualquer técnico estrangeiro sabe disso. Quando um supervisor da Aviagen ou um auditor do BRC visita sua granja no início do ciclo, as primeiras perguntas são sempre sobre o pinteiro: temperatura, fonte de aquecimento e comportamento das aves. Se você não souber responder em inglês, perde credibilidade em segundos.</p>
+      <div class="focus-quote">
+        "What heat source are you using? What's the brooding temperature right now? Are the chicks showing any signs of huddling?"<br>
+        <span style="font-size:12px;color:var(--text-muted);font-style:normal;">— Perguntas padrão de qualquer supervisor estrangeiro ao visitar o pinteiro.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- OBJETIVOS -->
+  <section class="section">
+    <div class="section-label">O que você vai conseguir fazer</div>
+    <div class="objectives">
+      <div class="obj-item">
+        <div class="obj-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="obj-text">Descrever em inglês a fonte de aquecimento, a temperatura do pinteiro e o comportamento dos pintinhos</div>
+      </div>
+      <div class="obj-item">
+        <div class="obj-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="obj-text">Entender e responder as perguntas mais comuns de supervisores estrangeiros durante a fase de brooding</div>
+      </div>
+      <div class="obj-item">
+        <div class="obj-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="obj-text">Usar os termos corretos que aparecem nos manuais Cobb, Ross e Aviagen para a fase inicial de criação</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- L — LISTEN -->
+  <section class="section">
+    <div class="section-label">L — Listen · Vídeos da aula</div>
+    <div class="video-blocks">
+      <div class="video-card">
+        <div class="video-play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+        <div class="video-info">
+          <div class="video-title">Bloco 1 — Fontes de aquecimento e temperatura de brooding</div>
+          <div class="video-desc">Heat source, brooder, temperature zones — o vocabulário de ambiência do pinteiro</div>
+        </div>
+        <div class="video-dur">5 min</div>
+      </div>
+      <div class="video-card">
+        <div class="video-play"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+        <div class="video-info">
+          <div class="video-title">Bloco 2 — Comportamento dos pintinhos como indicador de conforto</div>
+          <div class="video-desc">Huddling, spreading, panting — como descrever o que você vê no pinteiro em inglês</div>
+        </div>
+        <div class="video-dur">5 min</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- O — OWN -->
+  <section class="section">
+    <div class="section-label">O — Own · Flashcards com áudio</div>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:1rem;">Ouça o termo antes de virar o card. Depois ouça a frase completa em contexto real de pinteiro.</p>
+
+    <div class="voice-row">
+      <span class="voice-label">Voz:</span>
+      <span class="voices-loading" id="v-loading">Carregando vozes do seu navegador...</span>
+      <div id="v-btns" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    </div>
+
+    <div class="fc-dots" id="fc-dots"></div>
+    <div class="fc-nav-row">
+      <span class="fc-counter" id="fc-counter">1 de 9</span>
+      <div class="fc-arrows">
+        <button class="fc-arrow" onclick="fcNav(-1)"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="fc-arrow" onclick="fcNav(1)"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+
+    <div class="flashcard" id="flashcard" onclick="handleCardClick(event)">
+      <div class="fc-front" id="fc-front">
+        <div class="fc-side-label">Toque para ver a tradução</div>
+        <div class="fc-step-label" id="fc-step"></div>
+        <div class="fc-word" id="fc-word"></div>
+        <div class="fc-ipa" id="fc-ipa"></div>
+        <div class="audio-btns" onclick="event.stopPropagation()">
+          <button class="abtn" id="abtn-word" onclick="sayWord()">
+            <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            Ouvir termo
+          </button>
+          <button class="spd-btn active" id="spd1" onclick="setSpd(1,event)">1×</button>
+          <button class="spd-btn" id="spd07" onclick="setSpd(0.7,event)">0.7×</button>
+        </div>
+        <div class="fc-hint">Toque no card para ver a tradução e o uso real</div>
+      </div>
+      <div class="fc-back" id="fc-back">
+        <div class="fc-side-label">Tradução e uso real</div>
+        <div class="fc-translation" id="fc-trans"></div>
+        <div class="audio-btns" onclick="event.stopPropagation()">
+          <button class="abtn" id="abtn-ex" onclick="sayEx()">
+            <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            Ouvir frase
+          </button>
+          <button class="spd-btn active" id="exspd1" onclick="setExSpd(1,event)">1×</button>
+          <button class="spd-btn" id="exspd07" onclick="setExSpd(0.7,event)">0.7×</button>
+        </div>
+        <div class="fc-example" id="fc-ex"></div>
+        <div class="fc-example-pt" id="fc-ex-pt"></div>
+        <div class="fc-why" id="fc-why"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- C — CHECK: QUIZ -->
+  <section class="section">
+    <div class="section-label">C — Check · Quiz situacional</div>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:1rem;">Situações reais do pinteiro. Não testa gramática — testa se você sabe usar o termo quando precisar.</p>
+    <div id="quiz-area">
+      <div class="quiz-q-block" id="quiz-block">
+        <div class="quiz-situation">Situação real</div>
+        <div class="quiz-context" id="q-ctx"></div>
+        <div class="quiz-q" id="q-text"></div>
+        <div class="quiz-opts" id="q-opts"></div>
+        <div class="quiz-feedback" id="q-fb"></div>
+        <div class="quiz-nav">
+          <span class="quiz-prog" id="q-prog"></span>
+          <button class="btn-next" id="btn-next" onclick="nextQ()">Próxima →</button>
+        </div>
+      </div>
+      <div class="score-block" id="score-block">
+        <div class="score-num" id="score-num"></div>
+        <div class="score-msg" id="score-msg"></div>
+        <button class="btn-retry" onclick="restartQuiz()">Refazer o quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FILL IN THE BLANK -->
+  <section class="section">
+    <div class="section-label">C — Check · Complete a frase</div>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:1rem;">Digite o termo correto em inglês para completar cada frase. Sem dicas — você já sabe.</p>
+    <div class="fitb-block" id="fitb-block"></div>
+    <div class="fitb-score" id="fitb-score"></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- MATCH THE TERM -->
+  <section class="section">
+    <div class="section-label">C — Check · Conecte o termo</div>
+    <p class="match-intro" style="font-size:13px;color:var(--text-muted);margin-bottom:1rem;">Clique em um termo à esquerda e depois na definição correspondente à direita. Atenção — alguns são parecidos.</p>
+    <div class="match-block">
+      <div class="match-grid">
+        <div class="match-col">
+          <div class="match-col-label">Termo em inglês</div>
+          <div id="match-terms"></div>
+        </div>
+        <div class="match-col">
+          <div class="match-col-label">Significado</div>
+          <div id="match-defs"></div>
+        </div>
+      </div>
+      <div class="match-result" id="match-result"></div>
+      <button class="match-reset" onclick="resetMatch()">Reiniciar</button>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- K — KEEP -->
+  <section class="section">
+    <div class="section-label">K — Keep · Use hoje</div>
+    <div class="apply-block">
+      <div class="apply-header">
+        <div class="apply-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <div class="apply-title">Desafio de hoje — faça agora, leva 5 minutos</div>
+      </div>
+      <p class="apply-sub">Descreva o pinteiro da sua granja em inglês — ou do último lote se não tiver um ativo agora. Use os termos da aula.</p>
+      <div class="apply-steps">
+        <div class="apply-step">
+          <div class="step-num">1</div>
+          <div class="step-text">Descreva a fonte de aquecimento: <em>"We use ___ as our heat source. The brooder is set to ___ °C."</em></div>
+        </div>
+        <div class="apply-step">
+          <div class="step-num">2</div>
+          <div class="step-text">Informe a temperatura: <em>"The brooding temperature in week one is ___ °C at chick level."</em></div>
+        </div>
+        <div class="apply-step">
+          <div class="step-num">3</div>
+          <div class="step-text">Descreva o comportamento: <em>"The chicks are ___ (spreading evenly / huddling / panting), which indicates ___."</em></div>
+        </div>
+        <div class="apply-step">
+          <div class="step-num">4</div>
+          <div class="step-text">Mencione a ventilação: <em>"Minimum ventilation during brooding is set to ___ to keep ammonia below 10 ppm."</em></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- BASE TÉCNICA -->
+  <section class="section">
+    <div class="sources-block">
+      <div class="sources-title">Base técnica desta aula</div>
+      <p class="sources-sub">O vocabulário desta aula vem de fontes usadas por profissionais e empresas do setor avícola mundial.</p>
+      <div class="source-list">
+        <div class="source-item">
+          <div class="source-dot"></div>
+          <div class="source-content">
+            <div class="source-name">Cobb Broiler Management Guide — Brooding Section</div>
+            <div class="source-desc">Manual oficial da Cobb com diretrizes completas de temperatura, fontes de aquecimento e comportamento dos pintinhos durante o brooding.</div>
+            <a class="source-link" href="https://cobbgenetics.com/resources/broiler-resources/" target="_blank" rel="noopener">Acessar documento <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+          </div>
+        </div>
+        <div class="source-item">
+          <div class="source-dot"></div>
+          <div class="source-content">
+            <div class="source-name">Ross Broiler Management Handbook — Environment & Brooding</div>
+            <div class="source-desc">Referência da Aviagen com parâmetros de temperatura por semana de vida, zonas de aquecimento e indicadores comportamentais das aves.</div>
+            <a class="source-link" href="https://www.aviagen.com/brands/ross/resources/" target="_blank" rel="noopener">Acessar documento <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+          </div>
+        </div>
+        <div class="source-item">
+          <div class="source-dot"></div>
+          <div class="source-content">
+            <div class="source-name">Merck Veterinary Manual — Poultry Management</div>
+            <div class="source-desc">Referência veterinária mundial com definições técnicas de comportamento das aves durante o brooding — huddling, panting e spreading.</div>
+            <a class="source-link" href="https://www.merckvetmanual.com/poultry" target="_blank" rel="noopener">Acessar documento <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="next-cta">
+    <div>
+      <div class="next-label">Próxima aula</div>
+      <div class="next-title">Aula 3 — Cama aviária: litter, moisture, caking, ammonia levels</div>
+    </div>
+    <button class="next-btn" onclick="goNext()">
+      Continuar
+      <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+</main>
+
+<script>
+// ── FLASHCARDS ──────────────────────────────────────────────────────
+const cards = [
+  { step:"Aquecimento", word:"Heat source", ipa:"/hiːt sɔːrs/", trans:"Fonte de aquecimento", ex:"The heat source in our brooder houses is a radiant gas brooder set to 34°C.", pt:"→ A fonte de aquecimento nos nossos pinteiros é uma campânula a gás radiante regulada para 34°C.", why:"Primeira pergunta de qualquer supervisor ao entrar no pinteiro" },
+  { step:"Equipamento", word:"Brooder", ipa:"/ˈbruːdər/", trans:"Campânula / aquecedor do pinteiro", ex:"We use infrared brooders with automatic temperature control during the first week.", pt:"→ Usamos campânulas infravermelhas com controle automático de temperatura na primeira semana.", why:"Brooder é o equipamento, brooding é o processo — não confunda os dois" },
+  { step:"Temperatura", word:"Brooding temperature", ipa:"/ˈbruːdɪŋ ˈtɛmprɪtʃər/", trans:"Temperatura de aquecimento", ex:"Brooding temperature should be 32–34°C at chick level during the first week.", pt:"→ A temperatura de aquecimento deve ser de 32–34°C ao nível dos pintinhos na primeira semana.", why:"Parâmetro cobrado em toda auditoria de bem-estar animal e visita técnica" },
+  { step:"Temperatura", word:"Temperature zones", ipa:"/ˈtɛmprɪtʃər zəʊnz/", trans:"Zonas de temperatura no galpão", ex:"We set up temperature zones to allow chicks to self-regulate their comfort.", pt:"→ Criamos zonas de temperatura para permitir que os pintinhos regulem seu próprio conforto.", why:"Conceito essencial em manuais de manejo — mostra que você entende conforto térmico" },
+  { step:"Comportamento — Normal", word:"Spreading evenly", ipa:"/ˈsprɛdɪŋ ˈiːvənli/", trans:"Distribuição uniforme — temperatura ideal", ex:"The chicks are spreading evenly across the house, which indicates the temperature is correct.", pt:"→ Os pintinhos estão distribuídos uniformemente, o que indica que a temperatura está correta.", why:"O indicador visual mais importante do pinteiro — spreading evenly significa tudo certo" },
+  { step:"Comportamento — Frio", word:"Huddling", ipa:"/ˈhʌdlɪŋ/", trans:"Amontoamento — indica frio ou corrente de ar", ex:"The chicks were huddling under the brooder, indicating the temperature was too low.", pt:"→ Os pintinhos estavam amontoados sob a campânula, indicando temperatura muito baixa.", why:"Sinal de alerta — huddling significa frio. Aparece em relatórios de auditoria de bem-estar" },
+  { step:"Comportamento — Calor", word:"Panting", ipa:"/ˈpæntɪŋ/", trans:"Ofegação — indica calor excessivo", ex:"Birds were panting and moving away from the heat source, so we reduced the temperature.", pt:"→ As aves estavam ofegantes e se afastando da fonte de calor, então reduzimos a temperatura.", why:"Panting é o oposto de huddling — indica calor. Conhecer os dois é essencial" },
+  { step:"Ventilação", word:"Minimum ventilation", ipa:"/ˈmɪnɪməm ˌvɛntɪˈleɪʃən/", trans:"Ventilação mínima", ex:"Minimum ventilation during brooding is critical to remove moisture and ammonia without chilling the chicks.", pt:"→ A ventilação mínima durante o brooding é essencial para remover umidade e amônia.", why:"Equilíbrio entre temperatura e qualidade do ar — todo auditor BRC vai explorar isso" },
+  { step:"Qualidade do ar", word:"Ammonia level", ipa:"/əˈməʊniə ˈlɛvəl/", trans:"Nível de amônia", ex:"Ammonia levels must stay below 10 ppm during brooding to protect chick respiratory health.", pt:"→ Os níveis de amônia devem permanecer abaixo de 10 ppm durante o brooding.", why:"KPI de qualidade do ar cobrado em auditorias BRC e Global G.A.P." }
+];
+
+// ── QUIZ ────────────────────────────────────────────────────────────
+const quizData = [
+  { ctx:"Um supervisor da Aviagen visita seu pinteiro no terceiro dia de vida do lote.", q:"Ele pergunta: 'Are the chicks huddling or spreading evenly?' O que ele quer saber?", opts:["Se os pintinhos estão comendo bem","Se os pintinhos estão amontoados ou distribuídos uniformemente","Se os pintinhos estão próximos dos bebedouros","Se os pintinhos estão dormindo"], correct:1, fb:"Correto. Huddling = amontoamento (frio). Spreading evenly = distribuição uniforme (temperatura ideal). A resposta certa seria: 'They are spreading evenly, which means the temperature is correct.'" },
+  { ctx:"Você está descrevendo seu sistema de aquecimento para um comprador estrangeiro.", q:"Qual a diferença entre brooder e brooding temperature?", opts:["Brooder é a fase, brooding temperature é o equipamento","Brooder é o equipamento de aquecimento, brooding temperature é o parâmetro de temperatura","São sinônimos — significam a mesma coisa","Brooder é para frango de corte, brooding temperature para poedeiras"], correct:1, fb:"Correto. Brooder é o equipamento — a campânula. Brooding temperature é o parâmetro — a temperatura definida para a fase. Use: 'Our brooder is set to maintain a brooding temperature of 33°C at chick level.'" },
+  { ctx:"Um auditor BRC verifica a qualidade do ar no seu pinteiro.", q:"Ele diz: 'What is your minimum ventilation rate during brooding?' Por que essa pergunta é importante?", opts:["Porque define quantas aves podem ser alojadas","Porque a ventilação mínima controla umidade e amônia sem resfriar os pintinhos","Porque define a velocidade do vento no galpão","Porque é requisito apenas para exportação ao Japão"], correct:1, fb:"Correto. Minimum ventilation durante o brooding é o equilíbrio mais difícil da fase — renovar o ar sem criar corrente que resfrie os pintinhos. A resposta ideal inclui: 'We maintain minimum ventilation to keep ammonia below 10 ppm.'" },
+  { ctx:"Você observa os pintinhos ofegantes e afastados da campânula no quinto dia de vida.", q:"Como você descreve essa situação em inglês para o supervisor?", opts:["The chicks are huddling near the brooder, temperature may be too low","The chicks are spreading evenly, temperature is correct","The chicks are panting and moving away from the heat source, temperature may be too high","The chicks are showing normal brooding behavior"], correct:2, fb:"Correto. Panting = ofegação (calor). Moving away from the heat source reforça o diagnóstico. A resposta completa: 'The chicks are panting and moving away from the heat source, indicating the brooding temperature may be too high. We are reducing it to 31°C.'" },
+  { ctx:"O relatório da integradora menciona 'temperature zones' no protocolo de brooding.", q:"O que significa configurar temperature zones no pinteiro?", opts:["Dividir o galpão em áreas com temperaturas diferentes para as aves escolherem o conforto","Medir a temperatura em diferentes pontos do galpão para relatório","Criar zonas frias para as aves se refrescarem em dias quentes","Separar pintinhos machos e fêmeas por temperatura"], correct:0, fb:"Correto. Temperature zones são áreas com gradiente de temperatura — mais quente sob a campânula, mais fresco nas bordas — que permitem que os pintinhos se movam para a zona de maior conforto. É uma prática recomendada nos manuais Cobb e Ross." },
+  { ctx:"Você está preenchendo um formulário de auditoria de bem-estar animal em inglês.", q:"Qual campo corresponde ao 'nível de amônia medido no pinteiro'?", opts:["Brooding temperature at chick level","Ammonia level in ppm","Minimum ventilation rate","Heat source type"], correct:1, fb:"Correto. Ammonia level in ppm é o campo correto. O limite recomendado durante o brooding é abaixo de 10 ppm. Acima disso, há risco de lesão respiratória nos pintinhos — e o auditor vai cobrar esse número com precisão." }
+];
+
+// ── FILL IN THE BLANK ───────────────────────────────────────────────
+const fitbData = [
+  { before:"The chicks were", blank:"huddling", after:"under the brooder, which indicated the temperature was too low.", hint:"amontoamento", fb:"'Huddling' indica que os pintinhos estão com frio ou há corrente de ar. É o sinal de alerta mais comum no pinteiro." },
+  { before:"Ammonia levels must stay below 10 ppm during", blank:"brooding", after:"to protect chick respiratory health.", hint:"fase de aquecimento", fb:"'Brooding' é a fase de aquecimento — não confunda com 'brooder', que é o equipamento." },
+  { before:"Birds were", blank:"panting", after:"and moving away from the heat source, so we reduced the temperature.", hint:"ofegação", fb:"'Panting' indica calor excessivo. É o oposto de huddling — e os dois juntos cobrem os dois erros mais comuns de temperatura no pinteiro." },
+  { before:"We set up temperature", blank:"zones", after:"to allow chicks to self-regulate their comfort level.", hint:"zonas", fb:"'Temperature zones' é o gradiente de temperatura no galpão — permite que os pintinhos escolham a área de maior conforto." },
+  { before:"Minimum", blank:"ventilation", after:"during brooding is critical to remove moisture and ammonia without chilling the chicks.", hint:"ventilação", fb:"'Minimum ventilation' é o ponto de equilíbrio entre qualidade do ar e temperatura — um dos parâmetros mais cobrados em auditorias BRC." },
+  { before:"The", blank:"heat source", after:"in our brooder house is a radiant gas brooder set to 34°C.", hint:"fonte de aquecimento", fb:"'Heat source' é o termo genérico para a fonte de aquecimento — pode ser campânula a gás, infravermelho ou aquecimento por piso." }
+];
+
+// ── MATCH THE TERM ──────────────────────────────────────────────────
+const matchData = [
+  { term:"Huddling", def:"Amontoamento — indica frio ou corrente de ar" },
+  { term:"Panting", def:"Ofegação — indica calor excessivo" },
+  { term:"Brooder", def:"Equipamento de aquecimento do pinteiro" },
+  { term:"Spreading evenly", def:"Distribuição uniforme — temperatura ideal" },
+  { term:"Ammonia level", def:"Concentração de amônia no ar, medida em ppm" },
+  { term:"Minimum ventilation", def:"Renovação mínima de ar sem criar corrente de frio" }
+];
+
+// ── ESTADO ──────────────────────────────────────────────────────────
+let fcIdx=0, fcFlipped=false;
+let voices=[], selVoice=null, spd=1, exSpd=1;
+let qIdx=0, score=0, qAnswered=false;
+let doneFC=false, doneQuiz=false, doneFitb=false, doneMatch=false;
+let fitbCorrect=0;
+let matchSelected=null, matchedCount=0;
+
+function updateProg(){
+  let p=0;
+  if(doneFC)p+=25; if(doneQuiz)p+=25; if(doneFitb)p+=25; if(doneMatch)p+=25;
+  document.getElementById('prog-fill').style.width=p+'%';
+}
+
+// ── VOZES ───────────────────────────────────────────────────────────
+function loadVoices(){
+  const all=window.speechSynthesis.getVoices();
+  voices=all.filter(v=>v.lang.startsWith('en'));
+  if(!voices.length){setTimeout(loadVoices,300);return;}
+  const pref=['Google US English','Samantha','Karen','Google UK English Female','Microsoft Aria'];
+  const sorted=[...voices].sort((a,b)=>{
+    const ai=pref.findIndex(p=>a.name.includes(p.split(' ')[0])&&a.name.includes(p.split(' ').pop()));
+    const bi=pref.findIndex(p=>b.name.includes(p.split(' ')[0])&&b.name.includes(p.split(' ').pop()));
+    return(ai<0?99:ai)-(bi<0?99:bi);
+  });
+  const top=sorted.slice(0,4); selVoice=top[0]||null;
+  document.getElementById('v-loading').style.display='none';
+  const c=document.getElementById('v-btns'); c.innerHTML='';
+  top.forEach((v,i)=>{
+    const b=document.createElement('button');
+    b.className='vbtn'+(i===0?' active':'');
+    b.textContent=v.name.replace('Google ','').replace('Microsoft ','').replace(' Online','');
+    b.onclick=()=>{ selVoice=v; stopAll(); document.querySelectorAll('.vbtn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); };
+    c.appendChild(b);
+  });
+}
+function stopAll(){ window.speechSynthesis&&window.speechSynthesis.cancel(); document.querySelectorAll('.abtn').forEach(b=>b.classList.remove('playing')); }
+function say(text,rate,btnId){
+  stopAll(); if(!window.speechSynthesis)return;
+  const u=new SpeechSynthesisUtterance(text);
+  if(selVoice)u.voice=selVoice; u.lang='en-US'; u.rate=rate;
+  const btn=document.getElementById(btnId);
+  if(btn)btn.classList.add('playing');
+  u.onend=u.onerror=()=>{if(btn)btn.classList.remove('playing');};
+  window.speechSynthesis.speak(u);
+}
+function sayWord(){ say(cards[fcIdx].word,spd,'abtn-word'); }
+function sayEx(){ say(cards[fcIdx].ex,exSpd,'abtn-ex'); }
+function setSpd(s,e){ e.stopPropagation(); spd=s; document.getElementById('spd1').classList.toggle('active',s===1); document.getElementById('spd07').classList.toggle('active',s===0.7); sayWord(); }
+function setExSpd(s,e){ e.stopPropagation(); exSpd=s; document.getElementById('exspd1').classList.toggle('active',s===1); document.getElementById('exspd07').classList.toggle('active',s===0.7); sayEx(); }
+
+// ── FLASHCARDS ──────────────────────────────────────────────────────
+function buildDots(){
+  const c=document.getElementById('fc-dots'); c.innerHTML='';
+  cards.forEach((_,i)=>{ const d=document.createElement('div'); d.className='fc-dot'+(i===0?' active':''); d.id='dot-'+i; d.onclick=()=>{fcIdx=i;renderFC();updateDots();}; c.appendChild(d); });
+}
+function updateDots(){ cards.forEach((_,i)=>{ const d=document.getElementById('dot-'+i); if(!d)return; d.className='fc-dot'+(i===fcIdx?' active':i<fcIdx?' done':''); }); }
+function renderFC(){
+  const c=cards[fcIdx];
+  document.getElementById('fc-step').textContent=c.step;
+  document.getElementById('fc-word').textContent=c.word;
+  document.getElementById('fc-ipa').textContent=c.ipa;
+  document.getElementById('fc-trans').textContent=c.trans;
+  document.getElementById('fc-ex').textContent=c.ex;
+  document.getElementById('fc-ex-pt').textContent=c.pt;
+  document.getElementById('fc-why').textContent='Por que importa: '+c.why;
+  document.getElementById('fc-counter').textContent=(fcIdx+1)+' de '+cards.length;
+  fcFlipped=false; stopAll();
+  document.getElementById('fc-front').classList.remove('hidden');
+  document.getElementById('fc-back').classList.remove('visible');
+}
+function handleCardClick(e){
+  if(e.target.closest('.audio-btns')||e.target.closest('.abtn')||e.target.closest('.spd-btn'))return;
+  fcFlipped=!fcFlipped;
+  document.getElementById('fc-front').classList.toggle('hidden',fcFlipped);
+  document.getElementById('fc-back').classList.toggle('visible',fcFlipped);
+  if(fcIdx===cards.length-1&&fcFlipped){doneFC=true;updateProg();}
+}
+function fcNav(d){ fcIdx=(fcIdx+d+cards.length)%cards.length; renderFC(); updateDots(); }
+
+// ── QUIZ ────────────────────────────────────────────────────────────
+function renderQ(){
+  const q=quizData[qIdx];
+  document.getElementById('q-ctx').textContent=q.ctx;
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('q-prog').textContent='Questão '+(qIdx+1)+' de '+quizData.length;
+  document.getElementById('q-fb').className='quiz-feedback';
+  document.getElementById('q-fb').textContent='';
+  document.getElementById('btn-next').style.display='none';
+  qAnswered=false;
+  const opts=document.getElementById('q-opts'); opts.innerHTML='';
+  q.opts.forEach((o,i)=>{ const b=document.createElement('button'); b.className='quiz-opt'; b.textContent=o; b.onclick=()=>selectQ(i); opts.appendChild(b); });
+}
+function selectQ(i){
+  if(qAnswered)return; qAnswered=true;
+  const q=quizData[qIdx];
+  document.querySelectorAll('.quiz-opt').forEach((b,idx)=>{ b.disabled=true; if(idx===q.correct)b.classList.add('correct'); else if(idx===i&&i!==q.correct)b.classList.add('wrong'); });
+  const fb=document.getElementById('q-fb');
+  if(i===q.correct){score++;fb.className='quiz-feedback ok';}else{fb.className='quiz-feedback no';}
+  fb.textContent=(i===q.correct?'✓ ':'✗ ')+q.fb;
+  document.getElementById('btn-next').style.display='inline-block';
+}
+function nextQ(){
+  qIdx++;
+  if(qIdx>=quizData.length){
+    document.getElementById('quiz-block').style.display='none';
+    const sb=document.getElementById('score-block'); sb.classList.add('show');
+    document.getElementById('score-num').textContent=score+'/'+quizData.length;
+    const pct=Math.round(score/quizData.length*100);
+    document.getElementById('score-msg').textContent=pct>=75?'Excelente. Avance para o próximo exercício.':'Revise os flashcards e tente novamente.';
+    doneQuiz=true; updateProg();
+  }else{ renderQ(); }
+}
+function restartQuiz(){ qIdx=0;score=0;qAnswered=false; document.getElementById('quiz-block').style.display='block'; document.getElementById('score-block').classList.remove('show'); renderQ(); }
+
+// ── FILL IN THE BLANK ───────────────────────────────────────────────
+function buildFitb(){
+  const block=document.getElementById('fitb-block');
+  fitbData.forEach((item,i)=>{
+    const div=document.createElement('div');
+    div.className='fitb-item';
+    div.innerHTML=`
+      <div class="fitb-sentence">${item.before} <strong>[___]</strong> ${item.after}</div>
+      <div class="fitb-input-row">
+        <input class="fitb-input" id="fitb-inp-${i}" type="text" placeholder="Digite em inglês..." autocomplete="off" autocorrect="off" spellcheck="false">
+        <button class="fitb-btn" onclick="checkFitb(${i})">Verificar</button>
+      </div>
+      <div class="fitb-feedback" id="fitb-fb-${i}"></div>
+    `;
+    block.appendChild(div);
+    div.querySelector('input').addEventListener('keydown',e=>{ if(e.key==='Enter')checkFitb(i); });
+  });
+}
+function checkFitb(i){
+  const inp=document.getElementById('fitb-inp-'+i);
+  const fb=document.getElementById('fitb-fb-'+i);
+  if(inp.disabled)return;
+  const val=inp.value.trim().toLowerCase();
+  const correct=fitbData[i].blank.toLowerCase();
+  inp.disabled=true;
+  if(val===correct||correct.includes(val)&&val.length>3){
+    inp.classList.add('correct'); fb.className='fitb-feedback ok'; fb.textContent='✓ Correto! '+fitbData[i].fb;
+    fitbCorrect++;
+  }else{
+    inp.classList.add('wrong'); fb.className='fitb-feedback no';
+    fb.textContent='✗ A resposta correta é "'+fitbData[i].blank+'". '+fitbData[i].fb;
+  }
+  const done=document.querySelectorAll('.fitb-input:disabled').length;
+  if(done===fitbData.length){
+    document.getElementById('fitb-score').textContent=fitbCorrect+'/'+fitbData.length+' corretas';
+    doneFitb=true; updateProg();
+  }
+}
+
+// ── MATCH THE TERM ──────────────────────────────────────────────────
+let shuffledDefs=[];
+function buildMatch(){
+  shuffledDefs=[...matchData].sort(()=>Math.random()-0.5);
+  const termsEl=document.getElementById('match-terms');
+  const defsEl=document.getElementById('match-defs');
+  termsEl.innerHTML=''; defsEl.innerHTML='';
+  matchData.forEach((item,i)=>{
+    const t=document.createElement('div');
+    t.className='match-item'; t.textContent=item.term; t.dataset.idx=i; t.dataset.type='term';
+    t.onclick=()=>handleMatch(t,'term',i);
+    termsEl.appendChild(t);
+  });
+  shuffledDefs.forEach((item,i)=>{
+    const d=document.createElement('div');
+    d.className='match-item'; d.textContent=item.def; d.dataset.idx=i; d.dataset.type='def';
+    d.onclick=()=>handleMatch(d,'def',i);
+    defsEl.appendChild(d);
+  });
+}
+function handleMatch(el,type,idx){
+  if(el.classList.contains('matched'))return;
+
+  // clicou numa definição sem ter selecionado um termo antes — ignora
+  if(!matchSelected && type==='def') return;
+
+  if(!matchSelected){
+    // seleciona o termo
+    document.querySelectorAll('#match-terms .match-item').forEach(x=>x.classList.remove('selected'));
+    el.classList.add('selected');
+    matchSelected={el,idx};
+    return;
+  }
+
+  // já tem um termo selecionado
+  if(type==='term'){
+    // troca a seleção para outro termo
+    document.querySelectorAll('#match-terms .match-item').forEach(x=>x.classList.remove('selected'));
+    el.classList.add('selected');
+    matchSelected={el,idx};
+    return;
+  }
+
+  // clicou numa definição — testa o par
+  const termTerm=matchData[matchSelected.idx].term;
+  const defTerm=shuffledDefs[idx].term;
+  const prevEl=matchSelected.el;
+  matchSelected=null; // limpa antes de qualquer animação
+
+  if(termTerm===defTerm){
+    prevEl.classList.remove('selected');
+    prevEl.classList.add('matched');
+    el.classList.add('matched');
+    matchedCount++;
+    if(matchedCount===matchData.length){
+      const r=document.getElementById('match-result');
+      r.textContent='Perfeito! Todos os pares conectados corretamente.';
+      r.classList.add('show');
+      doneMatch=true; updateProg();
+    }
+  }else{
+    prevEl.classList.remove('selected');
+    prevEl.classList.add('wrong-match');
+    el.classList.add('wrong-match');
+    setTimeout(()=>{
+      prevEl.classList.remove('wrong-match');
+      el.classList.remove('wrong-match');
+    },800);
+  }
+}
+function resetMatch(){ matchSelected=null; matchedCount=0; buildMatch(); document.getElementById('match-result').classList.remove('show'); }
+
+function goNext(){ alert('Configure o link para a Aula 3 aqui.'); }
+
+// ── STORAGE — salva e restaura progresso ─────────────────────────────
+const STORAGE_KEY = 'poultry-english:s1-aula02';
+
+async function saveProgress(){
+  try {
+    const state = {
+      fcIdx,
+      doneFC,
+      quizScore: score,
+      quizIdx: qIdx,
+      doneQuiz,
+      fitbAnswers: fitbData.map((_,i)=>{
+        const inp = document.getElementById('fitb-inp-'+i);
+        return inp ? { value: inp.value, disabled: inp.disabled, correct: inp.classList.contains('correct') } : null;
+      }),
+      fitbCorrect,
+      doneFitb,
+      doneMatch,
+      matchedCount,
+      savedAt: Date.now()
+    };
+    await window.storage.set(STORAGE_KEY, JSON.stringify(state));
+  } catch(e) {}
+}
+
+async function loadProgress(){
+  try {
+    const result = await window.storage.get(STORAGE_KEY);
+    if(!result) return null;
+    return JSON.parse(result.value);
+  } catch(e) { return null; }
+}
+
+async function restoreProgress(state){
+  if(!state) return;
+
+  if(state.doneFC){ doneFC=true; fcIdx=cards.length-1; }
+  else if(state.fcIdx){ fcIdx=state.fcIdx; }
+  renderFC(); updateDots();
+
+  if(state.doneQuiz){
+    doneQuiz=true; score=state.quizScore||0; qIdx=quizData.length;
+    document.getElementById('quiz-block').style.display='none';
+    const sb=document.getElementById('score-block'); sb.classList.add('show');
+    document.getElementById('score-num').textContent=score+'/'+quizData.length;
+    const pct=Math.round(score/quizData.length*100);
+    document.getElementById('score-msg').textContent=pct>=75?'Excelente. Avance para o próximo exercício.':'Revise os flashcards e tente novamente.';
+  } else if(state.quizIdx>0){
+    qIdx=state.quizIdx; score=state.quizScore||0; renderQ();
+  }
+
+  if(state.fitbAnswers){
+    state.fitbAnswers.forEach((ans,i)=>{
+      if(!ans||!ans.disabled) return;
+      const inp=document.getElementById('fitb-inp-'+i);
+      const fb=document.getElementById('fitb-fb-'+i);
+      if(!inp||!fb) return;
+      inp.value=ans.value; inp.disabled=true;
+      if(ans.correct){
+        inp.classList.add('correct');
+        fb.className='fitb-feedback ok';
+        fb.textContent='✓ Correto! '+fitbData[i].fb;
+      } else {
+        inp.classList.add('wrong');
+        fb.className='fitb-feedback no';
+        fb.textContent='✗ A resposta correta é "'+fitbData[i].blank+'". '+fitbData[i].fb;
+      }
+    });
+    fitbCorrect=state.fitbCorrect||0;
+    if(state.doneFitb){ doneFitb=true; document.getElementById('fitb-score').textContent=fitbCorrect+'/'+fitbData.length+' corretas'; }
+  }
+
+  if(state.doneMatch){
+    doneMatch=true; matchedCount=matchData.length;
+    document.querySelectorAll('#match-terms .match-item,#match-defs .match-item').forEach(el=>el.classList.add('matched'));
+    const r=document.getElementById('match-result');
+    r.textContent='Perfeito! Todos os pares conectados corretamente.'; r.classList.add('show');
+  }
+
+  updateProg();
+
+  if(state.savedAt){
+    const mins=Math.round((Date.now()-state.savedAt)/60000);
+    const label=mins<60?mins+'min atrás':Math.round(mins/60)+'h atrás';
+    showToast('Progresso restaurado — salvo '+label);
+  }
+}
+
+function showToast(msg){
+  const t=document.createElement('div');
+  Object.assign(t.style,{position:"fixed",bottom:"24px",left:"50%",transform:"translateX(-50%)",background:"#0d2b1f",color:"#E1F5EE",fontSize:"13px",padding:"10px 20px",borderRadius:"99px",border:"1px solid #1D9E75",zIndex:"999",fontFamily:"DM Sans,sans-serif",boxShadow:"0 4px 20px rgba(0,0,0,0.3)",opacity:"0",transition:"opacity 0.3s"});
+  t.textContent=msg;
+  document.body.appendChild(t);
+  requestAnimationFrame(()=>{ t.style.opacity='1'; });
+  setTimeout(()=>{ t.style.opacity='0'; setTimeout(()=>t.remove(),300); },3000);
+}
+
+function patchSave(){
+  const save=()=>setTimeout(saveProgress,400);
+  const _selectQ=selectQ; window.selectQ=function(i){_selectQ(i);save();};
+  const _nextQ=nextQ; window.nextQ=function(){_nextQ();save();};
+  const _checkFitb=checkFitb; window.checkFitb=function(i){_checkFitb(i);save();};
+  const _handleMatch=handleMatch; window.handleMatch=function(el,type,idx){_handleMatch(el,type,idx);save();};
+  const _handleCardClick=handleCardClick; window.handleCardClick=function(e){_handleCardClick(e);if(doneFC)save();};
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────
+if(window.speechSynthesis){
+  if(window.speechSynthesis.onvoiceschanged!==undefined)window.speechSynthesis.onvoiceschanged=loadVoices;
+  loadVoices();
+}
+buildDots(); renderFC(); renderQ(); buildFitb(); buildMatch();
+patchSave();
+(async()=>{ const s=await loadProgress(); if(s) await restoreProgress(s); })();
+</script>
+</body>
+</html>
